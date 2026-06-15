@@ -8,10 +8,25 @@ import blogRouter from './routes/blogRoutes.js';
 
 
 const app = express();
-mongoose.connect(process.env.MONGODB_URI)
-    .then(()=> console.log("Database Connected Successfully"))
-    .catch((error) => console.log(`MongoDb Connection Error : ${error.message}`))
 
+// Database Connection
+const connectDB = async () => {
+    try {
+        // Fail quickly (5s) instead of buffering indefinitely if connection is down
+        await mongoose.connect(process.env.MONGODB_URI, {
+            serverSelectionTimeoutMS: 5000, 
+        });
+        console.log("Database Connected Successfully");
+    } catch (error) {
+        console.error(`MongoDb Connection Error: ${error.message}`);
+        // Optional: uncomment the line below if you want the app to crash when the DB fails
+        // process.exit(1); 
+    }
+};
+
+
+// Execute Database Connection
+await connectDB();
 
 
 // Middleware
